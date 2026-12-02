@@ -1,0 +1,945 @@
+
+/* الألوان في مكان واحد عشان نعدلها بسهولة */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+
+  --burgundy: #7b1e34;
+  --burgundy-dark: #5a1425;
+  --brown: #6b4226;
+  --beige: #f3e7d3;
+  --beige-dark: #e2cfae;
+
+  --menu-text: #fbf3e4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.8;
+}
+
+/* ========== اسم الكنيسة ========== */
+.church-name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1000px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+
+.church-name::before,
+.church-name::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--beige-dark);
+}
+
+.church-name h1 {
+  color: var(--burgundy);
+  font-size: 1.5rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ========== شريط المناسبة (للموبايل بس) ========== */
+.occasion-strip {
+  display: none;
+}
+
+/* ========== الهيدر ========== */
+.site-header {
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+  padding: 0 15px;
+  margin-top: 14px;
+}
+
+.header-bar {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+/* القائمة */
+.header-inner {
+  background-color: var(--burgundy);
+  border-radius: 50px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 18px rgba(123, 30, 52, 0.35);
+  animation: slideDown 0.8s ease both;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* التاريخ */
+.date-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--beige);
+  border: 1px solid var(--beige-dark);
+  border-radius: 22px;
+  padding: 6px 18px;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(107, 66, 38, 0.18);
+  animation: slideDown 0.8s ease both;
+}
+
+.date-line1 {
+  color: var(--burgundy);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.date-line2 {
+  color: var(--brown);
+  font-size: 0.82rem;
+}
+
+/* المناسبة */
+.occasion-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--brown);
+  border-radius: 22px;
+  padding: 6px 18px;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(107, 66, 38, 0.25);
+  animation: slideDown 0.8s ease both;
+}
+
+.occasion-name {
+  color: var(--menu-text);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.occasion-sub {
+  color: var(--beige-dark);
+  font-size: 0.82rem;
+}
+
+/* ========== القائمة ========== */
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+}
+
+.main-nav li {
+  animation: float 3s ease-in-out infinite;
+}
+
+.main-nav li:nth-child(2) { animation-delay: 0.4s; }
+.main-nav li:nth-child(3) { animation-delay: 0.8s; }
+.main-nav li:nth-child(4) { animation-delay: 1.2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.main-nav a {
+  display: block;
+  color: var(--menu-text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  padding: 7px 16px;
+  border-radius: 50px;
+  transition: background-color 0.3s, transform 0.3s, color 0.3s;
+}
+
+.main-nav a:hover {
+  background-color: rgba(243, 231, 211, 0.22);
+  transform: scale(1.08);
+}
+
+.main-nav a.active {
+  background-color: var(--beige);
+  color: var(--burgundy);
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(243, 231, 211, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(243, 231, 211, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(243, 231, 211, 0); }
+}
+
+/* ========== زرار القائمة للموبايل ========== */
+.menu-toggle {
+  display: none;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--menu-text);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 7px 10px;
+}
+
+/* ========== المحتوى ========== */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.section {
+  background-color: var(--beige);
+  border-right: 5px solid var(--brown);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  scroll-margin-top: 90px;
+}
+
+.section h2 {
+  color: var(--burgundy);
+  margin-bottom: 10px;
+}
+
+/* ==========================================================
+   تصميم البحث
+   ========================================================== */
+
+.search-section {
+  padding: 25px;
+}
+
+.search-heading {
+  color: var(--burgundy);
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-color);
+  border: 2px solid var(--beige-dark);
+  border-radius: 14px;
+  padding: 5px 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-box:focus-within {
+  border-color: var(--brown);
+  box-shadow: 0 0 0 4px rgba(107, 66, 38, 0.10);
+}
+
+.search-icon {
+  color: var(--brown);
+  font-size: 21px;
+}
+
+#siteSearch {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 11px 0;
+}
+
+#siteSearch::placeholder {
+  color: #8b8178;
+}
+
+#clearSearch {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 9px;
+  background: var(--beige);
+  color: var(--brown);
+  padding: 6px 12px;
+  font-family: inherit;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+#clearSearch:hover {
+  background: var(--beige-dark);
+}
+
+.search-hint {
+  color: #766b62;
+  font-size: 0.82rem;
+  margin-top: 9px;
+}
+
+.search-results {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--beige-dark);
+}
+
+.search-results-heading {
+  color: var(--burgundy);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.search-empty {
+  text-align: center;
+  color: #766b62;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.search-result-item {
+  display: block;
+  width: 100%;
+  text-align: right;
+  text-decoration: none;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border: 1px solid var(--beige-dark);
+  border-radius: 11px;
+  padding: 12px 15px;
+  margin-bottom: 9px;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.search-result-item:hover {
+  background: #fffaf2;
+  transform: translateX(-3px);
+}
+
+.search-result-category {
+  display: inline-block;
+  color: var(--burgundy);
+  font-size: 0.78rem;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.search-highlight {
+  background: #f5d98b;
+  color: #4b321c;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* ==========================================================
+   تقسيمة الألحان - المربعان الأساسيان
+   ========================================================== */
+
+.hymns-section {
+  text-align: center;
+}
+
+.hymns-section .section-heading {
+  margin-bottom: 20px;
+}
+
+.hymn-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.hymn-card {
+  width: 100%;
+  min-height: 145px;
+  padding: 22px 15px;
+  border: none;
+  border-radius: 17px;
+  background: var(--brown);
+  color: var(--menu-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(107, 66, 38, 0.20);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.hymn-card-content {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.hymn-card-content span {
+  font-size: 0.88rem;
+  font-weight: normal;
+  color: var(--beige-dark);
+}
+
+.hymn-card-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.hymn-card[aria-expanded="true"] {
+  background: var(--burgundy);
+  box-shadow: 0 7px 18px rgba(123, 30, 52, 0.25);
+}
+
+.hymn-card[aria-expanded="true"] .hymn-card-arrow {
+  transform: rotate(180deg);
+}
+
+.hymn-card:focus-visible {
+  outline: 3px solid var(--beige-dark);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .hymn-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 11px 22px rgba(107, 66, 38, 0.28);
+    background: var(--burgundy);
+  }
+}
+
+/* اللوحات الداخلية */
+.hymn-panel {
+  margin-top: 18px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--beige-dark);
+  border-radius: 14px;
+  text-align: right;
+  animation: panelAppear 0.3s ease;
+}
+
+.hymn-panel h3 {
+  color: var(--burgundy);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+@keyframes panelAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================
+   مربعات المناسبات
+   ========================================================== */
+
+.occasion-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.occasion-card-group {
+  min-width: 0;
+}
+
+.occasion-card {
+  width: 100%;
+  min-height: 125px;
+  padding: 17px 14px;
+  border: none;
+  border-radius: 15px;
+  background: var(--brown);
+  color: var(--menu-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(107, 66, 38, 0.18);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.occasion-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.7;
+}
+
+.occasion-card-content strong {
+  font-size: 1rem;
+}
+
+.occasion-card-content span {
+  color: var(--beige-dark);
+  font-size: 0.85rem;
+}
+
+.occasion-card-list-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(251, 243, 228, 0.45);
+  border-radius: 9px;
+  color: var(--menu-text);
+  font-size: 1.45rem;
+  line-height: 1;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.occasion-card[aria-expanded="true"] {
+  background: var(--burgundy);
+  box-shadow: 0 7px 18px rgba(123, 30, 52, 0.22);
+}
+
+.occasion-card[aria-expanded="true"] .occasion-card-list-icon {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.08);
+}
+
+.occasion-card:focus-visible {
+  outline: 3px solid var(--beige-dark);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .occasion-card:hover {
+    transform: translateY(-4px);
+    background: var(--burgundy);
+    box-shadow: 0 9px 18px rgba(107, 66, 38, 0.25);
+  }
+}
+
+/* قائمة الألحان داخل كل مناسبة */
+.occasion-hymns-list {
+  margin-top: 10px;
+  padding: 15px;
+  background: var(--bg-color);
+  border: 1px solid var(--beige-dark);
+  border-radius: 12px;
+  text-align: right;
+  animation: panelAppear 0.3s ease;
+}
+
+.occasion-hymns-list h4 {
+  color: var(--burgundy);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.occasion-hymns-list ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.occasion-hymns-list li {
+  position: relative;
+  padding: 8px 25px 8px 10px;
+  background: #fffaf2;
+  border: 1px solid rgba(226, 207, 174, 0.7);
+  border-radius: 8px;
+  color: var(--text-color);
+}
+
+.occasion-hymns-list li::before {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brown);
+  transform: translateY(-50%);
+}
+
+/* ========== الفوتر ========== */
+.site-footer {
+  background-color: var(--brown);
+  color: var(--menu-text);
+  text-align: center;
+  padding: 18px;
+  margin-top: 30px;
+}
+
+/* ========== الموبايل ========== */
+@media (max-width: 700px) {
+  .church-name {
+    gap: 8px;
+    margin-top: 16px;
+    padding: 0 15px;
+  }
+
+  .church-name h1 {
+    font-size: 1.05rem;
+  }
+
+  .occasion-strip {
+    display: block;
+    margin: 10px 15px 0;
+    background-color: var(--brown);
+    color: var(--menu-text);
+    border-radius: 18px;
+    padding: 5px 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .occasion-strip .occasion-strip-name {
+    font-weight: bold;
+  }
+
+  .occasion-strip .occasion-strip-sub {
+    color: var(--beige-dark);
+  }
+
+  .occasion-box {
+    display: none;
+  }
+
+  .header-bar {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .header-inner {
+    flex: 1;
+    min-width: 0;
+    border-radius: 24px;
+    padding: 2px 8px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .date-box {
+    padding: 0 12px;
+    min-height: 40px;
+    border-radius: 18px;
+  }
+
+  .date-line1 {
+    font-size: 0.8rem;
+  }
+
+  .date-line2 {
+    font-size: 0.72rem;
+  }
+
+  .date-day,
+  .date-era {
+    display: none;
+  }
+
+  .main-nav {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+  }
+
+  .main-nav.open {
+    max-height: 400px;
+    opacity: 1;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 0 12px;
+  }
+
+  .main-nav li {
+    animation: none;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .main-nav.open li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .main-nav.open li:nth-child(1) { transition-delay: 0.10s; }
+  .main-nav.open li:nth-child(2) { transition-delay: 0.20s; }
+  .main-nav.open li:nth-child(3) { transition-delay: 0.30s; }
+  .main-nav.open li:nth-child(4) { transition-delay: 0.40s; }
+
+  .main-nav a {
+    text-align: center;
+  }
+
+  .search-section {
+    padding: 20px 16px;
+  }
+
+  .hymn-cards {
+    gap: 12px;
+  }
+
+  .hymn-card {
+    min-height: 125px;
+    padding: 17px 9px;
+  }
+
+  .hymn-card-content {
+    font-size: 1rem;
+  }
+
+  .occasion-cards {
+    gap: 10px;
+  }
+
+  .occasion-card {
+    min-height: 115px;
+    padding: 13px 8px;
+    gap: 7px;
+  }
+
+  .occasion-card-content strong {
+    font-size: 0.9rem;
+  }
+
+  .occasion-card-content span {
+    font-size: 0.78rem;
+  }
+
+  .occasion-card-list-icon {
+    width: 29px;
+    height: 29px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hymn-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hymn-card {
+    min-height: 105px;
+  }
+
+  .occasion-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ==========================================================
+   ألحان عيد الميلاد والتسجيلات المتعددة
+   ========================================================== */
+
+#christmasHymnsCatalog {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.christmas-service h4 {
+  color: var(--burgundy);
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.christmas-service-songs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.christmas-hymn {
+  background: #fffaf2;
+  border: 1px solid var(--beige-dark);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.christmas-hymn-heading {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: right;
+  font-family: inherit;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.christmas-hymn-heading > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.christmas-hymn-heading strong {
+  color: var(--brown);
+  font-size: 0.98rem;
+}
+
+.christmas-hymn-heading small {
+  color: #81766c;
+  direction: ltr;
+  text-align: right;
+}
+
+.christmas-hymn-arrow {
+  color: var(--burgundy);
+  font-size: 1.4rem;
+  transition: transform 0.25s ease;
+}
+
+.christmas-hymn-heading[aria-expanded="true"] {
+  background: var(--beige);
+}
+
+.christmas-hymn-heading[aria-expanded="true"]
+.christmas-hymn-arrow {
+  transform: rotate(180deg);
+}
+
+.christmas-hymn-content {
+  padding: 16px;
+  border-top: 1px solid var(--beige-dark);
+  background: #ffffff;
+  animation: panelAppear 0.25s ease;
+}
+
+.christmas-hymn-content h5 {
+  color: var(--burgundy);
+  font-size: 0.9rem;
+  margin: 14px 0 6px;
+}
+
+.christmas-hymn-content h5:first-child {
+  margin-top: 0;
+}
+
+.coptic-text {
+  direction: ltr;
+  text-align: right;
+  font-size: 1.2rem;
+  color: var(--brown);
+}
+
+.hymn-lyrics {
+  background: #fffaf2;
+  border: 1px solid var(--beige-dark);
+  border-radius: 9px;
+  padding: 12px;
+  min-height: 45px;
+  color: #766b62;
+}
+
+.hymn-performer-select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--beige-dark);
+  border-radius: 9px;
+  background: #fffaf2;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.hymn-performer-select:focus {
+  border-color: var(--brown);
+  box-shadow: 0 0 0 3px rgba(107, 66, 38, 0.1);
+}
+
+.hymn-audio {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.hymn-audio-message {
+  color: #81766c;
+  font-size: 0.85rem;
+  margin-top: 9px;
+}
+
+@media (max-width: 500px) {
+  .christmas-hymn-content {
+    padding: 12px;
+  }
+
+  .christmas-hymn-heading {
+    padding: 12px;
+  }
+}

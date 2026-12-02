@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الموقع الرسمي لكنيسة الشهيد العظيم مارجرجس والأنبا باخوميوس.">
+  <title>كنيسة الشهيد العظيم مارجرجس والأنبا باخوميوس</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- اسم الكنيسة -->
+  <div class="church-name">
+    <h1>كنيسة الشهيد العظيم مارجرجس والأنبا باخوميوس</h1>
+  </div>
+
+  <!-- المناسبة على الموبايل -->
+  <div class="occasion-strip" id="occasionStrip" hidden></div>
+
+  <!-- القائمة والتاريخ والمناسبة -->
+  <header class="site-header">
+    <div class="header-bar">
+
+      <div class="header-inner">
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+          ☰ القائمة
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+          <ul>
+            <li><a href="#home" class="active">الرئيسية</a></li>
+            <li><a href="#hymns">الألحان</a></li>
+            <li><a href="#school">مدرسة الشمامسة</a></li>
+            <li><a href="#about">عن الموقع</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="date-box" id="dateBox"></div>
+      <div class="occasion-box" id="occasionBox" hidden></div>
+
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- الرئيسية -->
+    <section
+      id="home"
+      class="section welcome-section"
+      data-search-item
+      data-search-title="أهلاً بك"
+      data-search-description="مرحباً بك في موقع كنيسة الشهيد العظيم مارجرجس والأنبا باخوميوس."
+      data-search-keywords="الرئيسية الكنيسة الموقع"
+    >
+      <h2>أهلاً بك</h2>
+      <p>
+        هنا هتلاقي كل ما تحتاجه من ألحان وطقوس ومناسبات كنسية
+        ودروس ومواد تعليمية.
+      </p>
+    </section>
+
+    <!-- البحث الشامل -->
+    <section class="section search-section" id="search">
+
+      <div class="search-heading">
+        <span class="section-kicker">مكتبة الكنيسة</span>
+        <h2>بتدور على إيه؟</h2>
+        <p>
+          ابحث عن لحن أو مناسبة أو درس أو كلمة أو أي محتوى موجود في الموقع.
+        </p>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+
+        <input
+          type="search"
+          id="siteSearch"
+          placeholder="اكتب كلمة أو اسم الحاجة اللي بتدور عليها..."
+          autocomplete="off"
+          aria-label="البحث في كل محتويات الموقع"
+          aria-controls="searchResults"
+        >
+
+        <button
+          type="button"
+          id="clearSearch"
+          aria-label="مسح البحث"
+          hidden
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="search-hint">
+        تقدر تبحث بالعربي أو القبطي المعرب أو بالإنجليزي.
+      </p>
+
+      <div
+        id="searchResults"
+        class="search-results"
+        aria-live="polite"
+        hidden
+      ></div>
+
+    </section>
+
+    <!-- قسم الألحان -->
+    <section id="hymns" class="section hymns-section">
+
+      <div class="section-heading">
+        <span class="section-kicker">مكتبة الكنيسة</span>
+        <h2>الألحان</h2>
+        <p>اختار القسم اللي تحب تستعرض ألحانه.</p>
+      </div>
+
+      <!-- المربعان الأساسيان -->
+      <div class="hymn-cards">
+
+        <!-- ألحان المناسبات -->
+        <button
+          type="button"
+          class="hymn-card"
+          data-hymn-card
+          aria-expanded="false"
+          aria-controls="occasionsPanel"
+        >
+          <span class="hymn-card-content">
+            <strong>ألحان المناسبات</strong>
+            <span>
+              ألحان الأعياد والأصوام والمناسبات الكنسية
+            </span>
+          </span>
+
+          <span class="hymn-card-arrow" aria-hidden="true">←</span>
+        </button>
+
+        <!-- الألحان السنوي -->
+        <button
+          type="button"
+          class="hymn-card"
+          data-hymn-card
+          aria-expanded="false"
+          aria-controls="annualPanel"
+        >
+          <span class="hymn-card-content">
+            <strong>الألحان السنوي</strong>
+            <span>
+              ألحان السنة الكنسية
+            </span>
+          </span>
+
+          <span class="hymn-card-arrow" aria-hidden="true">←</span>
+        </button>
+
+      </div>
+
+      <!-- محتوى ألحان المناسبات -->
+      <div
+        class="hymn-panel"
+        id="occasionsPanel"
+        data-search-item
+        data-search-title="ألحان المناسبات"
+        data-search-description="ألحان الأعياد والأصوام والمناسبات الكنسية."
+        data-search-keywords="الأعياد الأصوام القيامة الميلاد الغطاس الشعانين الصليب"
+        hidden
+      >
+        <h3>ألحان المناسبات</h3>
+        <p>اختار المناسبة اللي تحب تستعرض ألحانها.</p>
+
+        <!-- تقسيمات المناسبات -->
+        <div class="occasion-cards">
+
+          <!-- عيد الميلاد -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="christmasHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان عيد الميلاد</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="christmasHymns" hidden>
+              <h4>ألحان عيد الميلاد</h4>
+              <div id="christmasHymnsCatalog"></div>
+            </div>
+          </div>
+
+          <!-- عيد الغطاس -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="epiphanyHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان عيد الغطاس</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="epiphanyHymns" hidden>
+              <h4>ألحان عيد الغطاس</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- الصوم الكبير -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="lentHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان الصوم الكبير</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="lentHymns" hidden>
+              <h4>ألحان الصوم الكبير</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- أحد الشعانين -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="palmSundayHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان أحد الشعانين</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="palmSundayHymns" hidden>
+              <h4>ألحان أحد الشعانين</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- أسبوع الآلام -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="passionWeekHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان أسبوع الآلام</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="passionWeekHymns" hidden>
+              <h4>ألحان أسبوع الآلام</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- عيد القيامة -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="resurrectionHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان عيد القيامة</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="resurrectionHymns" hidden>
+              <h4>ألحان عيد القيامة</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- عيد الصعود -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="ascensionHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان عيد الصعود</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="ascensionHymns" hidden>
+              <h4>ألحان عيد الصعود</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- عيد العنصرة -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="pentecostHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان عيد العنصرة</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="pentecostHymns" hidden>
+              <h4>ألحان عيد العنصرة</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- صوم السيدة العذراء وأعيادها -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="virginMaryHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان صوم السيدة العذراء وأعيادها</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="virginMaryHymns" hidden>
+              <h4>ألحان صوم السيدة العذراء وأعيادها</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- الأعياد وأعياد القديسين -->
+          <div class="occasion-card-group">
+            <button
+              type="button"
+              class="occasion-card"
+              data-occasion-card
+              aria-expanded="false"
+              aria-controls="saintsHymns"
+            >
+              <span class="occasion-card-content">
+                <strong>ألحان الأعياد وأعياد القديسين</strong>
+                <span>عرض الألحان</span>
+              </span>
+              <span class="occasion-card-list-icon" aria-hidden="true">☷</span>
+            </button>
+
+            <div class="occasion-hymns-list" id="saintsHymns" hidden>
+              <h4>ألحان الأعياد وأعياد القديسين</h4>
+              <ul>
+                <li>سيتم إضافة الألحان هنا</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- محتوى الألحان السنوي -->
+      <div
+        class="hymn-panel"
+        id="annualPanel"
+        data-search-item
+        data-search-title="الألحان السنوي"
+        data-search-description="ألحان السنة الكنسية."
+        data-search-keywords="سنوي لحن سنوي أيام السنة الطقوس"
+        hidden
+      >
+        <h3>الألحان السنوي</h3>
+        <p>
+          هنا هنعرض تقسيمات الألحان السنوي.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- مدرسة الشمامسة -->
+    <section id="school" hidden></section>
+
+    <!-- عن الموقع -->
+    <section id="about" hidden></section>
+
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="site-footer">
+    <p>
+      جميع الحقوق محفوظة © كنيسة الشهيد العظيم مارجرجس والأنبا باخوميوس
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
