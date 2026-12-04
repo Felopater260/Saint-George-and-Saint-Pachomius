@@ -917,3 +917,57 @@ if (clearSearch) {
     siteSearch.focus();
   });
 }
+
+
+/* ==========================================================
+   تثبيت الموقع كتطبيق PWA
+   ========================================================== */
+(function setupPWAInstall() {
+  const installCard = document.getElementById("pwaInstallCard");
+  const installButton = document.getElementById("installAppButton");
+  const installMessage = document.getElementById("pwaInstallMessage");
+
+  if (!installCard || !installButton || !installMessage) return;
+
+  let deferredInstallPrompt = null;
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (isStandalone) return;
+
+  const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    installCard.hidden = false;
+    installMessage.textContent =
+      "على iPhone أو iPad: افتح الموقع في Safari، واضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».";
+    return;
+  }
+
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installCard.hidden = false;
+    installButton.hidden = false;
+    installMessage.textContent =
+      "تقدر تثبّت موقع الكنيسة على جهازك وتفتحه كتطبيق مستقل.";
+  });
+
+  installButton.addEventListener("click", async function () {
+    if (!deferredInstallPrompt) return;
+
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installButton.hidden = true;
+    installMessage.textContent = "لو وافقت على التثبيت، هتلاقي التطبيق على الشاشة الرئيسية.";
+  });
+
+  window.addEventListener("appinstalled", function () {
+    installCard.hidden = true;
+    deferredInstallPrompt = null;
+  });
+})();

@@ -943,3 +943,51 @@ body {
     padding: 12px;
   }
 }
+
+
+/* ==========================================================
+   تثبيت الموقع كتطبيق PWA
+   ========================================================== */
+.pwa-install-card {
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 20px;
+  text-align: center;
+  background: var(--beige);
+  border: 1px solid var(--beige-dark);
+  border-radius: 18px;
+}
+
+.pwa-install-card h2 {
+  color: var(--burgundy);
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+
+.pwa-install-card p {
+  color: var(--brown);
+  margin-bottom: 12px;
+}
+
+.pwa-install-card button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 22px;
+  background: var(--burgundy);
+  color: var(--menu-text);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pwa-install-card button:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .pwa-install-card {
+    margin: 16px 15px;
+    padding: 16px;
+  }
+}
