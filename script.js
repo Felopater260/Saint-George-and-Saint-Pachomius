@@ -517,6 +517,108 @@ const occasionsServices = [
 ];
 
 /* ==========================================================
+   إنشاء لحن أرباع الناقوس
+   ========================================================== */
+function createNakoosHymn() {
+  const hymn = document.createElement("div");
+  hymn.className = "christmas-hymn";
+  hymn.setAttribute("data-search-item", "");
+
+  hymn.dataset.searchTitle = "أرباع الناقوس";
+  hymn.dataset.searchDescription =
+    "أرباع الناقوس ضمن ألحان رفع البخور لعيد الميلاد";
+  hymn.dataset.searchCategory = "عيد الميلاد المجيد";
+  hymn.dataset.searchKeywords =
+    "أرباع الناقوس رفع البخور عيد الميلاد";
+
+  const hymnButton = document.createElement("button");
+  hymnButton.type = "button";
+  hymnButton.className = "christmas-hymn-heading";
+  hymnButton.setAttribute("aria-expanded", "false");
+
+  const headingText = document.createElement("span");
+
+  const hymnName = document.createElement("strong");
+  hymnName.textContent = "أرباع الناقوس";
+
+  const subtitle = document.createElement("small");
+  subtitle.textContent = "اضغط لعرض التفاصيل";
+
+  headingText.append(hymnName, subtitle);
+
+  const arrow = document.createElement("span");
+  arrow.className = "christmas-hymn-arrow";
+  arrow.textContent = "⌄";
+
+  hymnButton.append(headingText, arrow);
+
+  const content = document.createElement("div");
+  content.className = "christmas-hymn-content";
+  content.hidden = true;
+
+  const lyricsTitle = document.createElement("h5");
+  lyricsTitle.textContent = "كلمات اللحن";
+
+  const lyrics = document.createElement("div");
+  lyrics.className = "hymn-lyrics";
+  lyrics.textContent = "سيتم إضافة كلمات اللحن هنا.";
+
+  const performerTitle = document.createElement("h5");
+  performerTitle.textContent = "اختار المؤدي";
+
+  const performerSelect = document.createElement("select");
+  performerSelect.className = "hymn-performer-select";
+
+  const performers = [
+    "اختار المؤدي",
+    "المعلم إبراهيم عياد",
+    "المعلم جاد لويس",
+    "خورس الكنيسة"
+  ];
+
+  performers.forEach(function (name, index) {
+    const option = document.createElement("option");
+    option.value = index === 0 ? "" : name;
+    option.textContent = name;
+    performerSelect.appendChild(option);
+  });
+
+  const audioMessage = document.createElement("p");
+  audioMessage.className = "service-empty-message";
+  audioMessage.textContent = "اختار المؤدي لعرض التسجيل.";
+
+  performerSelect.addEventListener("change", function () {
+    audioMessage.textContent = performerSelect.value
+      ? "تسجيل " + performerSelect.value + " لم يُضف بعد."
+      : "اختار المؤدي لعرض التسجيل.";
+  });
+
+  content.append(
+    lyricsTitle,
+    lyrics,
+    performerTitle,
+    performerSelect,
+    audioMessage
+  );
+
+  hymnButton.addEventListener("click", function () {
+    const isOpen =
+      hymnButton.getAttribute("aria-expanded") === "true";
+
+    hymnButton.setAttribute(
+      "aria-expanded",
+      String(!isOpen)
+    );
+
+    content.hidden = isOpen;
+  });
+
+  hymn.append(hymnButton, content);
+
+  return hymn;
+}
+
+/* ==========================================================
    إنشاء مربع خدمة داخل المناسبة
    ========================================================== */
 function createOccasionService(serviceName, occasionName, index) {
@@ -569,12 +671,20 @@ function createOccasionService(serviceName, occasionName, index) {
   const panelTitle = document.createElement("h4");
   panelTitle.textContent = serviceName;
 
-  const emptyMessage = document.createElement("p");
-  emptyMessage.className = "service-empty-message";
-  emptyMessage.textContent =
-    "سيتم إضافة ألحان هذه الخدمة بعد تجهيزها ومراجعتها.";
+  // إضافة أرباع الناقوس في رفع بخور عيد الميلاد فقط
+  if (
+    occasionName === "عيد الميلاد المجيد" &&
+    serviceName === "ألحان رفع البخور"
+  ) {
+    panel.append(panelTitle, createNakoosHymn());
+  } else {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "service-empty-message";
+    emptyMessage.textContent =
+      "سيتم إضافة ألحان هذه الخدمة بعد تجهيزها ومراجعتها.";
 
-  panel.append(panelTitle, emptyMessage);
+    panel.append(panelTitle, emptyMessage);
+  }
 
   button.addEventListener("click", function () {
     const isOpen =
